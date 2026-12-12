@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Checkstyle, tests and coverage
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+
+      - name: Checkstyle and Maven verification
+        run: bash ./mvnw --batch-mode checkstyle:check verify
+
+      - name: Publish test, JaCoCo and Checkstyle reports with the JAR
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kmerquiz-build-reports
+          if-no-files-found: warn
+          path: |
+            target/site/jacoco/
+            target/checkstyle-result.xml
+            target/surefire-reports/
+            target/kmerquiz-*.jar

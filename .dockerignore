@@ -1,0 +1,24 @@
+
+# Fichiers de compilation
+target/
+build/
+
+# IDE
+.idea/
+.vscode/
+
+# Git
+.git/
+
+# Journaux
+logs/
+*.log
+
+# Fichiers système
+.DS_Store
+Thumbs.db
+
+# Variables et secrets locaux
+.env
+.env.*
+!.env.example
